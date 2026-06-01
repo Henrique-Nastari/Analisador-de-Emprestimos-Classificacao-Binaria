@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+jinja2
+python-multipart
+scikit-learn
+imbalanced-learn
+joblib
+numpy
+pandas

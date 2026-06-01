@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Análise de Risco de Crédito</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Simulador de Empréstimo</h1>
+        <p>Preencha os dados abaixo para verificar a probabilidade de aprovação pelo nosso modelo de IA.</p>
+        
+        <form action="/predict" method="post">
+            <div class="form-group">
+                <label>Sexo:</label>
+                <div class="radio-group">
+                    <input type="radio" id="male" name="gender" value="Male" required>
+                    <label for="male">Masculino</label>
+                    <input type="radio" id="female" name="gender" value="Female">
+                    <label for="female">Feminino</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="dependents">Dependentes:</label>
+                <select name="dependents" id="dependents" required>
+                    <option value="" disabled selected>Selecione...</option>
+                    <option value="0">0</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3+">3+</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Casado(a)?</label>
+                <div class="radio-group">
+                    <input type="radio" id="married_yes" name="married" value="Yes" required>
+                    <label for="married_yes">Sim</label>
+                    <input type="radio" id="married_no" name="married" value="No">
+                    <label for="married_no">Não</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Autônomo?</label>
+                <div class="radio-group">
+                    <input type="radio" id="self_yes" name="self_employed" value="Yes" required>
+                    <label for="self_yes">Sim</label>
+                    <input type="radio" id="self_no" name="self_employed" value="No">
+                    <label for="self_no">Não</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Nível de Educação:</label>
+                <div class="radio-group">
+                    <input type="radio" id="grad" name="education" value="Graduate" required>
+                    <label for="grad">Graduado</label>
+                    <input type="radio" id="not_grad" name="education" value="Not Graduate">
+                    <label for="not_grad">Não Graduado</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="applicant_income">Rendimento (Mensal):</label>
+                <input type="number" id="applicant_income" name="applicant_income" step="0.01" required placeholder="Ex: 5000.00">
+            </div>
+
+            <div class="form-group">
+                <label for="loan_amount">Valor do Empréstimo:</label>
+                <input type="number" id="loan_amount" name="loan_amount" step="0.01" required placeholder="Ex: 150.00">
+            </div>
+
+            <button type="submit" class="btn-submit">Analisar Solicitação</button>
+        </form>
+    </div>
+</body>
+</html>

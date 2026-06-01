@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultado da Análise</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container result-container">
+        <h1>Resultado da Análise</h1>
+        
+        <div class="status-box {% if 'Aprovado' in status %}approved{% else %}denied{% endif %}">
+            <h2>{{ status }}</h2>
+            <p class="prob">Certeza do Modelo: <strong>{{ probabilidade }}</strong></p>
+        </div>
+
+        <div class="data-summary">
+            <h3>Resumo dos Dados Submetidos:</h3>
+            <ul>
+                <li><strong>Gênero:</strong> {{ dados.Gender }}</li>
+                <li><strong>Casado:</strong> {{ dados.Married }}</li>
+                <li><strong>Dependentes:</strong> {{ dados.Dependents }}</li>
+                <li><strong>Educação:</strong> {{ dados.Education }}</li>
+                <li><strong>Autônomo:</strong> {{ dados.Self_Employed }}</li>
+                <li><strong>Rendimento:</strong> $ {{ dados.ApplicantIncome }}</li>
+                <li><strong>Empréstimo Solicitado:</strong> $ {{ dados.LoanAmount }}</li>
+            </ul>
+        </div>
+
+        <a href="/" class="btn-submit btn-back">Nova Análise</a>
+    </div>
+</body>
+</html>
